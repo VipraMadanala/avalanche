@@ -1,0 +1,31 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Package build files
+*.egg-info/
+build/
+dist/
+
+# Testing cache
+.pytest_cache/
+.coverage
+
+# Downloaded datasets
+/data/
+
+# Local environment variables
+.env
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/

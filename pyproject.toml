@@ -1,0 +1,37 @@
+# Specify the tools required to build our library
+[build-system]
+requires = ["setuptools>=68", "wheel"]  # Build dependencies
+build-backend = "setuptools.build_meta"  # Build system
+
+# Basic project information
+[project]
+name = "avalanche"  # Library name
+version = "0.1.0"  # Initial development version
+description = "A NumPy-based deep learning framework with automatic differentiation"
+readme = "README.md"  # Project documentation
+requires-python = ">=3.11"  # Minimum Python version
+authors = [{name = "Vipra Madanala"}]  # Project author
+
+# Only NumPy is required to use our library
+dependencies = [
+    "numpy>=1.26",  # Numerical computations
+]
+
+# Additional packages required during development
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",       # Automated testing
+    "torch>=2.2",        # Gradient verification and benchmarking
+    "torchvision>=0.17", # Dataset downloading
+    "matplotlib>=3.8",   # Training curves and visualizations
+    "tqdm>=4.66",        # Progress bars
+]
+
+# Specify the source code directory
+[tool.setuptools.packages.find]
+where = ["src"]  # Search for packages inside src
+namespaces = true  # Discover nested packages without __init__.py
+
+# Configure automated testing
+[tool.pytest.ini_options]
+testpaths = ["tests"]  # Directory containing our tests
