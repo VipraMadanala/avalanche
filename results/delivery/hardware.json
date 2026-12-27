@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-26T12:37:46.9130805+05:30",
+  "manufacturer": "LENOVO",
+  "model": "83K1",
+  "family": "IdeaPad Slim 3 15IRH10",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "cores": 10,
+  "logical": 16,
+  "os": "Microsoft Windows 11 Home Single Language",
+  "build": "26300",
+  "source": "Local Windows CIM at packaging"
+}

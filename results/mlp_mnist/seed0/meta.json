@@ -1,0 +1,245 @@
+{
+  "commit": "add9340c6290b4188c0a79000065dd9b24367235",
+  "dirty": false,
+  "timestamp": "2026-12-26T11:41:26.677919+05:30",
+  "os": "Windows-10-10.0.26300-SP0",
+  "logical_cpus": 16,
+  "matplotlib": "3.11.2",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "blas": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.31.188.0",
+    "detection method": "pkgconfig",
+    "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+    "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+    "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+  },
+  "threads": 16,
+  "seed": 0,
+  "config": {
+    "plan": {
+      "seed": 0,
+      "epochs": 20,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "init": "he",
+      "dropout": 0.2,
+      "batch": 128
+    },
+    "test": true,
+    "dtype": "float32",
+    "eval_batch": 1000,
+    "architecture": [
+      784,
+      512,
+      256,
+      10
+    ],
+    "output_init": "xavier",
+    "bias": "zeros",
+    "cosine_epochs": 20,
+    "warmup_steps_per_epoch": 5,
+    "weight_decay": 0.0,
+    "momentum": 0.0
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "ram_bytes": 16824262656,
+  "ac_status": 1,
+  "charging": false,
+  "battery_percent": 100,
+  "power_mode": "Best performance",
+  "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+  "background_load": "unverified",
+  "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "sleep": [
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000"
+  ],
+  "blas_threads": 16,
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "16",
+    "OMP_NUM_THREADS": "16",
+    "MKL_NUM_THREADS": "16"
+  },
+  "dataset": {
+    "sha256": "2341ac31f72cdb2ed5001cff9b29c74bc397449a181c8f681defcf89aeb0b751",
+    "shapes": {
+      "x_train": [
+        60000,
+        28,
+        28
+      ],
+      "y_train": [
+        60000
+      ],
+      "x_test": [
+        10000,
+        28,
+        28
+      ],
+      "y_test": [
+        10000
+      ]
+    },
+    "source": "torchvision",
+    "counts": {
+      "train": 55000,
+      "val": 5000,
+      "test": 10000
+    },
+    "mean": [
+      0.13076552548292045
+    ],
+    "std": [
+      0.3082251971954565
+    ],
+    "seed": 12345,
+    "split_sha256": "c4e983310b840f84859f8f067110273ad1771995078a51a902b96ea179617833",
+    "recomputed_mean": 0.13076552548292045,
+    "recomputed_std": 0.3082251971954565,
+    "standardized_mean": -8.038240497852356e-09,
+    "standardized_std": 1.0000000421901643
+  },
+  "timings": [
+    {
+      "train_s": 6.581139699905179,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.015327899949625134
+    },
+    {
+      "train_s": 6.927103199996054,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.016164900036528707
+    },
+    {
+      "train_s": 8.628294499940239,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.020717900013551116
+    },
+    {
+      "train_s": 8.801456400076859,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.02074670000001788
+    },
+    {
+      "train_s": 9.097704699961469,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.02147439995314926
+    },
+    {
+      "train_s": 9.738806699984707,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.022106499993242323
+    },
+    {
+      "train_s": 9.222598599968478,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.021655999938957393
+    },
+    {
+      "train_s": 7.6636180999921635,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.01820320007391274
+    },
+    {
+      "train_s": 8.4498300999403,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.01957660005427897
+    },
+    {
+      "train_s": 8.800494599970989,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.020110700046643615
+    },
+    {
+      "train_s": 8.468667799956165,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.01986720005515963
+    },
+    {
+      "train_s": 8.190349700045772,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.019564199959859252
+    },
+    {
+      "train_s": 9.043637999915518,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.020572799956426024
+    },
+    {
+      "train_s": 8.6128087999532,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.01988299994263798
+    },
+    {
+      "train_s": 8.281173499999568,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.02001059998292476
+    },
+    {
+      "train_s": 5.912141200038604,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.012980600004084408
+    },
+    {
+      "train_s": 10.149703199975193,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.02426289999857545
+    },
+    {
+      "train_s": 9.118527900078334,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.021445699967443943
+    },
+    {
+      "train_s": 8.505657600006089,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.02057400008197874
+    },
+    {
+      "train_s": 9.22267509996891,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.021291499957442284
+    }
+  ],
+  "wall_seconds": 172.07809650001582,
+  "peak_working_set_bytes": 577064960,
+  "end": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ram_bytes": 16824262656,
+    "ac_status": 1,
+    "charging": false,
+    "battery_percent": 100,
+    "power_mode": "Best performance",
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "commit": "8e90f561f4b8c1873f6f6347b1fa19fc4a3b1a05",
+    "dirty": false,
+    "timestamp": "2026-12-20T00:28:45.135946+05:30",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "blas": {
+      "name": "scipy-openblas",
+      "found": true,
+      "version": "0.3.31.188.0",
+      "detection method": "pkgconfig",
+      "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+      "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+      "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+      "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+    },
+    "threads": 16,
+    "seed": [
+      0,
+      1,
+      2
+    ],
+    "config": {
+      "eps": 1e-06,
+      "element_limit": 200,
+      "directions": 5,
+      "chain": 1000,
+      "offset": 1e+20,
+      "torch": "2.16.0+cpu",
+      "backend": "numpy"
+    },
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ac_status": 1,
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ],
+    "wall_seconds": 26.754898999992292
+  },
+  "cases": [
+    "T",
+    "abs",
+    "add",
+    "add_leading",
+    "add_scalar",
+    "composite",
+    "concatenate",
+    "diamond",
+    "div",
+    "exp",
+    "flatten",
+    "getitem",
+    "large_directional",
+    "log",
+    "log_softmax",
+    "log_softmax_axis",
+    "matmul",
+    "matmul_batched",
+    "matmul_broadcast",
+    "matmul_left",
+    "matmul_shared",
+    "matmul_transposed",
+    "matrix_chain",
+    "max",
+    "max_axes",
+    "max_axis",
+    "mean",
+    "mean_axes",
+    "mul",
+    "neg",
+    "pow",
+    "pow_int",
+    "radd",
+    "rdiv",
+    "relu",
+    "reshape",
+    "rmatmul",
+    "rmul",
+    "rpow",
+    "rsub",
+    "scalar_index",
+    "scaled_offset",
+    "shared",
+    "sigmoid",
+    "slice",
+    "softmax",
+    "softmax_axis",
+    "sqrt",
+    "sub",
+    "sum",
+    "sum_axes",
+    "tanh",
+    "transpose",
+    "var",
+    "var_axes"
+  ],
+  "records": 495,
+  "summary": {
+    "0": {
+      "max_relative": 1.0685852360791641e-09,
+      "max_absolute": 3.551430927117849e-09,
+      "reference_gradient_max": {
+        "float32": 9.5367431640625e-07,
+        "float64": 1.7763568394002505e-15
+      }
+    },
+    "1": {
+      "max_relative": 9.266258435375014e-10,
+      "max_absolute": 6.263782381665806e-09,
+      "reference_gradient_max": {
+        "float32": 4.76837158203125e-07,
+        "float64": 8.881784197001252e-16
+      }
+    },
+    "2": {
+      "max_relative": 7.446621102419182e-10,
+      "max_absolute": 3.150556759923262e-09,
+      "reference_gradient_max": {
+        "float32": 4.76837158203125e-07,
+        "float64": 8.881784197001252e-16
+      }
+    }
+  },
+  "checks": "495 passed in 2.97s",
+  "tests": {
+    "python -m pytest -q tests/test_purity.py": "................                                                         [100%]\n16 passed in 0.07s",
+    "python -m pytest -q tests/test_autograd_engine.py": "......................................                                   [100%]\n38 passed in 0.12s",
+    "python -m pytest -q --strict-markers": "........................................................................ [ 11%]\n........................................................................ [ 23%]\n........................................................................ [ 34%]\n........................................................................ [ 46%]\n........................................................................ [ 57%]\n........................................................................ [ 69%]\n........................................................................ [ 81%]\n........................................................................ [ 92%]\n.............................................                            [100%]\n621 passed in 5.78s",
+    "python -m pytest -q": "........................................................................ [ 11%]\n........................................................................ [ 23%]\n........................................................................ [ 34%]\n........................................................................ [ 46%]\n........................................................................ [ 57%]\n........................................................................ [ 69%]\n........................................................................ [ 81%]\n........................................................................ [ 92%]\n.............................................                            [100%]\n621 passed in 5.58s"
+  },
+  "controls": [
+    {
+      "module": "tensor",
+      "before": "pending[parent] + part",
+      "after": "part",
+      "test": "tests/test_autograd_engine.py::test_diamond_and_repeated_backward",
+      "outcome": "1 failed in 0.03s"
+    },
+    {
+      "module": "tensor",
+      "before": "pending = {self: seed.copy()}",
+      "after": "pending = {self: seed}",
+      "test": "tests/test_autograd_engine.py::test_reuse_gradient_as_seed",
+      "outcome": "1 failed in 0.07s"
+    },
+    {
+      "module": "tensor",
+      "before": "self._data = self._data.copy()",
+      "after": "self._data = self._data",
+      "test": "tests/test_autograd_engine.py::test_leaf_alias_before_graph",
+      "outcome": "1 failed in 0.06s"
+    },
+    {
+      "module": "function",
+      "before": "grad.sum(axis=axes, keepdims=True)",
+      "after": "grad.mean(axis=axes, keepdims=True)",
+      "test": "tests/test_autograd_engine.py::test_unbroadcast",
+      "outcome": "1 failed in 0.06s"
+    },
+    {
+      "module": "ops.elementwise",
+      "before": "unbroadcast(-dx*out, y.shape)",
+      "after": "unbroadcast(dx*out, y.shape)",
+      "test": "tests/test_autograd_ops.py::test_numerical[numpy-0-div]",
+      "outcome": "1 failed in 0.04s"
+    },
+    {
+      "module": "ops.elementwise",
+      "before": "grad*out*be.xp.log(base)",
+      "after": "grad*out",
+      "test": "tests/test_autograd_ops.py::test_numerical[numpy-0-pow]",
+      "outcome": "1 failed in 0.04s"
+    },
+    {
+      "module": "ops.reduce",
+      "before": "grad*2/count",
+      "after": "grad/count",
+      "test": "tests/test_autograd_engine.py::test_population_variance_and_mean",
+      "outcome": "1 failed in 0.05s"
+    },
+    {
+      "module": "ops.reduce",
+      "before": "rows.argmax(axis=1)",
+      "after": "rows.shape[1]-1-rows[:, ::-1].argmax(axis=1)",
+      "test": "tests/test_autograd_engine.py::test_first_max_in_c_order[numpy]",
+      "outcome": "1 failed in 0.06s"
+    },
+    {
+      "module": "ops.shape",
+      "before": "be.scatter_add(dx, index, grad)",
+      "after": "dx[index] += grad",
+      "test": "tests/test_autograd_engine.py::test_index_snapshot_and_overlap",
+      "outcome": "1 failed in 0.06s"
+    },
+    {
+      "module": "ops.shape",
+      "before": "grad.transpose(inverse)",
+      "after": "grad.transpose((1, 2, 0))",
+      "test": "tests/test_autograd_ops.py::test_numerical[numpy-0-transpose]",
+      "outcome": "1 failed in 0.04s"
+    },
+    {
+      "module": "ops.linalg",
+      "before": "unbroadcast(db, b.shape)",
+      "after": "unbroadcast(db, b.shape)/2",
+      "test": "tests/test_autograd_ops.py::test_numerical[numpy-0-matmul_shared]",
+      "outcome": "1 failed in 0.04s"
+    },
+    {
+      "module": "ops.activations",
+      "before": "ctx.save(x > 0)",
+      "after": "ctx.save(x >= 0)",
+      "test": "tests/test_autograd_engine.py::test_relu_at_zero",
+      "outcome": "1 failed in 0.06s"
+    },
+    {
+      "module": "ops.activations",
+      "before": "grad - mean",
+      "after": "grad + mean",
+      "test": "tests/test_autograd_engine.py::test_softmax_conserves_probability",
+      "outcome": "1 failed in 0.06s"
+    },
+    {
+      "module": "ops.activations",
+      "before": "grad - p * grad.sum",
+      "after": "grad + p * grad.sum",
+      "test": "tests/test_autograd_ops.py::test_numerical[numpy-0-log_softmax_axis]",
+      "outcome": "1 failed in 0.04s"
+    },
+    {
+      "module": "tensor",
+      "before": "enumerate(ctx.parents)",
+      "after": "enumerate(dict.fromkeys(ctx.parents))",
+      "test": "tests/test_autograd_engine.py::test_dot_shared_edges_and_shapes",
+      "outcome": "1 failed in 0.03s"
+    }
+  ]
+}

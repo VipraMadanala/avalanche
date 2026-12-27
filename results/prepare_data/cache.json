@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "commit": "6dae084d24a988e0b266a3d0b03dc3e3d183d8ea",
+    "dirty": false,
+    "timestamp": "2026-12-19T22:20:46.244874+05:30",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "blas": {
+      "name": "scipy-openblas",
+      "found": true,
+      "version": "0.3.31.188.0",
+      "detection method": "pkgconfig",
+      "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+      "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+      "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+      "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+    },
+    "threads": 16,
+    "seed": 12345,
+    "config": {
+      "holdout": 5000,
+      "datasets": [
+        "mnist",
+        "fashion_mnist",
+        "cifar10"
+      ],
+      "rebuild": false,
+      "verify_only": false
+    },
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ac_status": 1,
+    "overlay": "961cc777-2547-4f9d-8174-7d86181b8a7a",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ],
+    "wall_seconds": 28.138397299975622
+  },
+  "verified": {
+    "mnist": {
+      "sha256": "2341ac31f72cdb2ed5001cff9b29c74bc397449a181c8f681defcf89aeb0b751",
+      "shapes": {
+        "x_train": [
+          60000,
+          28,
+          28
+        ],
+        "y_train": [
+          60000
+        ],
+        "x_test": [
+          10000,
+          28,
+          28
+        ],
+        "y_test": [
+          10000
+        ]
+      },
+      "source": "torchvision",
+      "counts": {
+        "train": 55000,
+        "val": 5000,
+        "test": 10000
+      },
+      "mean": [
+        0.13076552548292045
+      ],
+      "std": [
+        0.3082251971954565
+      ],
+      "seed": 12345,
+      "split_sha256": "c4e983310b840f84859f8f067110273ad1771995078a51a902b96ea179617833"
+    },
+    "fashion_mnist": {
+      "sha256": "99c754a0e3ff3210a2e1d73da0af98922f894ab70c54d3eaabed6f6ba839b51e",
+      "shapes": {
+        "x_train": [
+          60000,
+          28,
+          28
+        ],
+        "y_train": [
+          60000
+        ],
+        "x_test": [
+          10000,
+          28,
+          28
+        ],
+        "y_test": [
+          10000
+        ]
+      },
+      "source": "torchvision",
+      "counts": {
+        "train": 55000,
+        "val": 5000,
+        "test": 10000
+      },
+      "mean": [
+        0.2857030820510022
+      ],
+      "std": [
+        0.3528353630129006
+      ],
+      "seed": 12345,
+      "split_sha256": "c4e983310b840f84859f8f067110273ad1771995078a51a902b96ea179617833"
+    },
+    "cifar10": {
+      "sha256": "78fc928b14298cdc62a64c237c4ca867aec581912b7b5daee50be3a37279dea1",
+      "shapes": {
+        "x_train": [
+          50000,
+          32,
+          32,
+          3
+        ],
+        "y_train": [
+          50000
+        ],
+        "x_test": [
+          10000,
+          32,
+          32,
+          3
+        ],
+        "y_test": [
+          10000
+        ]
+      },
+      "source": "torchvision",
+      "counts": {
+        "train": 45000,
+        "val": 5000,
+        "test": 10000
+      },
+      "mean": [
+        0.49155522041802824,
+        0.4823228252655229,
+        0.4467501924189815
+      ],
+      "std": [
+        0.246933995634896,
+        0.24346455911662898,
+        0.26160530797683385
+      ],
+      "seed": 12345,
+      "split_sha256": "b1eca7cbc56655d26c920db477873660792a29f4a215e9605490fbe8a031c582"
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "commit": "a4ef8fcf6167488031b95c47744b0877fb6d9d3a",
+  "dirty": true,
+  "timestamp": "2026-12-26T11:57:23.492113+05:30",
+  "os": "Windows-10-10.0.26300-SP0",
+  "logical_cpus": 16,
+  "matplotlib": "3.11.2",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "blas": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.31.188.0",
+    "detection method": "pkgconfig",
+    "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+    "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+    "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+  },
+  "threads": 16,
+  "seed": 0,
+  "config": {
+    "plan": {
+      "seed": 0,
+      "epochs": 10,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "init": "xavier",
+      "dropout": 0.2,
+      "batch": 128
+    },
+    "test": false,
+    "dtype": "float32",
+    "eval_batch": 1000,
+    "architecture": [
+      784,
+      512,
+      256,
+      10
+    ],
+    "output_init": "xavier",
+    "bias": "zeros",
+    "cosine_epochs": 10,
+    "warmup_steps_per_epoch": 5,
+    "weight_decay": 0.0,
+    "momentum": 0.0
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "ram_bytes": 16824262656,
+  "ac_status": 1,
+  "charging": false,
+  "battery_percent": 99,
+  "power_mode": "Best performance",
+  "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+  "background_load": "unverified",
+  "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "sleep": [
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000"
+  ],
+  "blas_threads": 16,
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "16",
+    "OMP_NUM_THREADS": "16",
+    "MKL_NUM_THREADS": "16"
+  },
+  "dataset": {
+    "sha256": "2341ac31f72cdb2ed5001cff9b29c74bc397449a181c8f681defcf89aeb0b751",
+    "shapes": {
+      "x_train": [
+        60000,
+        28,
+        28
+      ],
+      "y_train": [
+        60000
+      ],
+      "x_test": [
+        10000,
+        28,
+        28
+      ],
+      "y_test": [
+        10000
+      ]
+    },
+    "source": "torchvision",
+    "counts": {
+      "train": 55000,
+      "val": 5000,
+      "test": 10000
+    },
+    "mean": [
+      0.13076552548292045
+    ],
+    "std": [
+      0.3082251971954565
+    ],
+    "seed": 12345,
+    "split_sha256": "c4e983310b840f84859f8f067110273ad1771995078a51a902b96ea179617833",
+    "recomputed_mean": 0.13076552548292045,
+    "recomputed_std": 0.3082251971954565,
+    "standardized_mean": -8.038240497852356e-09,
+    "standardized_std": 1.0000000421901643
+  },
+  "timings": [
+    {
+      "train_s": 7.486544499988668,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.017022900050505996
+    },
+    {
+      "train_s": 7.305308900075033,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.016507599968463182
+    },
+    {
+      "train_s": 7.671718600089662,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.017504499992355704
+    },
+    {
+      "train_s": 8.109728100011125,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.018595400033518672
+    },
+    {
+      "train_s": 8.388464700081386,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.019148700055666268
+    },
+    {
+      "train_s": 8.60218539997004,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.01959389995317906
+    },
+    {
+      "train_s": 8.837001899955794,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.020274900016374886
+    },
+    {
+      "train_s": 8.727546299924143,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.020181600004434586
+    },
+    {
+      "train_s": 8.684941199957393,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.01992930006235838
+    },
+    {
+      "train_s": 8.641337500070222,
+      "samples": 55000,
+      "steps": 430,
+      "median_step_s": 0.020172999938949943
+    }
+  ],
+  "wall_seconds": 84.00856350001413,
+  "peak_working_set_bytes": 576978944,
+  "end": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ram_bytes": 16824262656,
+    "ac_status": 1,
+    "charging": false,
+    "battery_percent": 99,
+    "power_mode": "Best performance",
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ]
+  }
+}

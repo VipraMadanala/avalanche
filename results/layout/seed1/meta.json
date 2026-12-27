@@ -1,0 +1,57 @@
+{
+  "commit": "24aa985e2f576987f8f4293889f642618e005859",
+  "dirty": true,
+  "timestamp": "2026-12-26T01:19:28.799476+05:30",
+  "os": "Windows-10-10.0.26300-SP0",
+  "logical_cpus": 16,
+  "matplotlib": "3.11.2",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "blas": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.31.188.0",
+    "detection method": "pkgconfig",
+    "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+    "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+    "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+  },
+  "threads": 16,
+  "seed": 1,
+  "config": {
+    "batch": 128,
+    "dtype": "float32",
+    "warmup": 5,
+    "timed": 50
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "ram_bytes": 16824262656,
+  "ac_status": 1,
+  "charging": false,
+  "battery_percent": 100,
+  "power_mode": "Best performance",
+  "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+  "background_load": "unverified",
+  "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "sleep": [
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000"
+  ],
+  "wall_seconds": 0.36896160000469536,
+  "end": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ram_bytes": 16824262656,
+    "ac_status": 1,
+    "charging": false,
+    "battery_percent": 100,
+    "power_mode": "Best performance",
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ]
+  }
+}

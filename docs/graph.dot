@@ -1,0 +1,20 @@
+digraph Avalanche {
+  graph [rankdir=TB, bgcolor="white", ranksep=0.28, nodesep=0.5, pad=0.25];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, margin="0.18,0.10", color="#AAC4D8", fontcolor="#133250"];
+  edge [color="#42657E", fontname="Arial", fontsize=10, fontcolor="#42657E", penwidth=1.3, arrowsize=0.7];
+  t0 [label="Tensor 0   (1, 3)\nfloat32", fillcolor="#EFF6FC"];
+  t1 [label="Tensor 1   (1, 3)\nfloat32", fillcolor="#EFF6FC"];
+  f1 [label="Mul", shape=ellipse, fillcolor="#173D60", fontcolor="white", color="#173D60"];
+  t0 -> f1 [label=" 0"];
+  t0 -> f1 [label=" 1"];
+  f1 -> t1;
+  t2 [label="Tensor 2   (1, 3)\nfloat32", fillcolor="#EFF6FC"];
+  f2 [label="Add", shape=ellipse, fillcolor="#173D60", fontcolor="white", color="#173D60"];
+  t1 -> f2 [label=" 0"];
+  t0 -> f2 [label=" 1"];
+  f2 -> t2;
+  t3 [label="Tensor 3   ()\nfloat32", fillcolor="#D9F5E7"];
+  f3 [label="Sum", shape=ellipse, fillcolor="#173D60", fontcolor="white", color="#173D60"];
+  t2 -> f3 [label=" 0"];
+  f3 -> t3;
+}

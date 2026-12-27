@@ -19,13 +19,7 @@ dependencies = [
 
 # Additional packages required during development
 [project.optional-dependencies]
-dev = [
-    "pytest>=8.0",       # Automated testing
-    "torch>=2.2",        # Gradient verification and benchmarking
-    "torchvision>=0.17", # Dataset downloading
-    "matplotlib>=3.8",   # Training curves and visualizations
-    "tqdm>=4.66",        # Progress bars
-]
+dev = ["pytest>=8", "matplotlib"]
 
 # Specify the source code directory
 [tool.setuptools.packages.find]
@@ -35,3 +29,8 @@ namespaces = true  # Discover nested packages without __init__.py
 # Configure automated testing
 [tool.pytest.ini_options]
 testpaths = ["tests"]  # Directory containing our tests
+pythonpath = ["src"]
+markers = [
+    "slow: extended verification",
+    "torch_ref: reference gradient checks",
+]

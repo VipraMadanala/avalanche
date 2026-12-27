@@ -1,0 +1,51 @@
+{
+  "commit": "c5f0e52af8bd4ebf40845f1499bb4bd2fbd55f46",
+  "dirty": true,
+  "timestamp": "2026-12-19T22:07:17.122130+05:30",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "blas": {
+    "name": "scipy-openblas",
+    "found": true,
+    "version": "0.3.31.188.0",
+    "detection method": "pkgconfig",
+    "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+    "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+    "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+    "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+  },
+  "threads": [
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "seed": 1,
+  "config": {
+    "shape": [
+      2048,
+      2048
+    ],
+    "dtype": "float32",
+    "warmup": 5,
+    "timed": 20,
+    "counts": [
+      4,
+      6,
+      8,
+      12,
+      16
+    ]
+  },
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "ac_status": 1,
+  "overlay": "961cc777-2547-4f9d-8174-7d86181b8a7a",
+  "background_load": "unverified",
+  "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "sleep": [
+    "    Current AC Power Setting Index: 0x00000000",
+    "    Current DC Power Setting Index: 0x00000000"
+  ],
+  "wall_seconds": 7.438664200017229
+}

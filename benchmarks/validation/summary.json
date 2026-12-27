@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "commit": "dc9bb3e252b9ec0dbd30e33484d0121ba604d9d6",
+    "dirty": true,
+    "timestamp": "2026-12-27T21:13:22.070065+05:30",
+    "os": "Windows-10-10.0.26300-SP0",
+    "logical_cpus": 16,
+    "matplotlib": "3.11.2",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "blas": {
+      "name": "scipy-openblas",
+      "version": "0.3.31.188.0"
+    },
+    "thread_env": {
+      "AVALANCHE_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4"
+    },
+    "threads": 4,
+    "seed": [
+      0,
+      1,
+      2
+    ],
+    "config": {
+      "batch": 128,
+      "final_batch": 88,
+      "eval_batch": 1000,
+      "epochs": 20,
+      "dtype": "float32",
+      "architecture": [
+        784,
+        512,
+        256,
+        10
+      ],
+      "dropout": 0.2,
+      "optimizer": "Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "device": "cpu"
+    },
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ram_bytes": 16824262656,
+    "ac_status": 1,
+    "charging": false,
+    "battery_percent": 100,
+    "power_mode": "Best performance",
+    "background_load": null,
+    "model": "83K1",
+    "family": "IdeaPad Slim 3 15IRH10",
+    "manufacturer": "LENOVO",
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "torch": "2.16.0+cpu",
+    "torch_threads": 4,
+    "blas_threads": 4,
+    "interop_threads": 10,
+    "dataset": {
+      "seed": 12345,
+      "split_sha256": "c4e983310b840f84859f8f067110273ad1771995078a51a902b96ea179617833",
+      "mean": [
+        0.13076552548292045
+      ],
+      "std": [
+        0.3082251971954565
+      ],
+      "sha256": "2341ac31f72cdb2ed5001cff9b29c74bc397449a181c8f681defcf89aeb0b751"
+    },
+    "wall_seconds": 66.93360270000994,
+    "peak_working_set_bytes": 750899200,
+    "end": {
+      "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "ram_bytes": 16824262656,
+      "ac_status": 1,
+      "charging": false,
+      "battery_percent": 100,
+      "power_mode": "Best performance",
+      "background_load": null,
+      "model": "83K1",
+      "family": "IdeaPad Slim 3 15IRH10",
+      "manufacturer": "LENOVO",
+      "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+      "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "avalanche_validation": 0.9862,
+      "torch_validation": 0.987,
+      "gap_pp": -0.08000000000000229,
+      "wall_s": 21.97221909998916,
+      "final_stream_hashes": [
+        "60bc66be304d6fd2b58f69c2d24b09b0c0bc97d92d23f69481089d6cb3bab238",
+        "388c5802a8d427f5a059cf78256962ad286bcfa3d417df75e3f527c627b7ea92",
+        "fbed9f52474678d8d5e3bdc598fae7808468c0b2dacbe4b49508283b8bb0c5af"
+      ]
+    },
+    {
+      "seed": 1,
+      "avalanche_validation": 0.9864,
+      "torch_validation": 0.9872,
+      "gap_pp": -0.07999999999999119,
+      "wall_s": 21.25959320005495,
+      "final_stream_hashes": [
+        "8a566f92c1c3dfe0da2e6745e319352243e685a8e7b19f62b177f5fbfff9d766",
+        "6001db2fe0928dc758662a423a3b282a605bec08939978f5471a5fcac47793e1",
+        "482a43e2e7dd94fb7ad47042e59b966267c45b69234e4352994bfb589f4e9bfa"
+      ]
+    },
+    {
+      "seed": 2,
+      "avalanche_validation": 0.987,
+      "torch_validation": 0.9882,
+      "gap_pp": -0.11999999999999789,
+      "wall_s": 21.434986499953084,
+      "final_stream_hashes": [
+        "896ccdf0c36db2143630de5a859ffba96ceb6a4a58cbc1b03cd5d31f819a6de5",
+        "e07065c00212df989ad7b133520af29a386bc8394c73183129967628832e186f",
+        "42c71fcd37108482d60d0a6e58a347b55266411e4bdb7f0a328e532e76dda9e2"
+      ]
+    }
+  ],
+  "avalanche_mean": 0.9865333333333334,
+  "torch_mean": 0.9874666666666666,
+  "gap_pp": -0.09333333333332305
+}

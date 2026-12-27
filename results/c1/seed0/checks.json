@@ -1,0 +1,1696 @@
+{
+  "meta": {
+    "commit": "8e90f561f4b8c1873f6f6347b1fa19fc4a3b1a05",
+    "dirty": false,
+    "timestamp": "2026-12-20T00:28:45.135946+05:30",
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "blas": {
+      "name": "scipy-openblas",
+      "found": true,
+      "version": "0.3.31.188.0",
+      "detection method": "pkgconfig",
+      "include directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/include",
+      "lib directory": "C:/Users/runneradmin/AppData/Local/Temp/cibw-run-6ukx7exl/cp311-win_amd64/build/venv/Lib/site-packages/scipy_openblas64/lib",
+      "openblas configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+      "pc file directory": "D:/a/numpy-release/numpy-release/.openblas"
+    },
+    "threads": 16,
+    "seed": 0,
+    "config": {
+      "eps": 1e-06,
+      "element_limit": 200,
+      "directions": 5,
+      "chain": 1000,
+      "offset": 1e+20,
+      "torch": "2.16.0+cpu",
+      "backend": "numpy"
+    },
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ac_status": 1,
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ],
+    "wall_seconds": 26.754898999992292
+  },
+  "records": [
+    {
+      "case": "add",
+      "seed": 0,
+      "errors": [
+        [
+          2.8643977231108495e-11,
+          2.3171065066662777e-10
+        ],
+        [
+          1.035431238168793e-10,
+          6.254019524476462e-10
+        ]
+      ]
+    },
+    {
+      "case": "add_leading",
+      "seed": 0,
+      "errors": [
+        [
+          3.103505168884326e-11,
+          1.1085643514263666e-10
+        ],
+        [
+          3.722865105908305e-11,
+          9.555645164027737e-11
+        ]
+      ]
+    },
+    {
+      "case": "add_scalar",
+      "seed": 0,
+      "errors": [
+        [
+          2.675175647533762e-11,
+          2.688516076432279e-10
+        ],
+        [
+          4.299872711824778e-10,
+          1.512353110799669e-09
+        ]
+      ]
+    },
+    {
+      "case": "radd",
+      "seed": 0,
+      "errors": [
+        [
+          1.7260118978352736e-10,
+          6.241746910995438e-10
+        ]
+      ]
+    },
+    {
+      "case": "mul",
+      "seed": 0,
+      "errors": [
+        [
+          1.297790299119151e-10,
+          1.3491653350072852e-09
+        ],
+        [
+          1.9721731932422464e-10,
+          1.5186034652003855e-09
+        ]
+      ]
+    },
+    {
+      "case": "rmul",
+      "seed": 0,
+      "errors": [
+        [
+          8.923212899387539e-11,
+          4.0790348876384996e-10
+        ]
+      ]
+    },
+    {
+      "case": "sum",
+      "seed": 0,
+      "errors": [
+        [
+          1.0865154871438897e-10,
+          3.26322746602159e-10
+        ]
+      ]
+    },
+    {
+      "case": "sum_axes",
+      "seed": 0,
+      "errors": [
+        [
+          6.64613738032624e-11,
+          1.6444690054129296e-10
+        ]
+      ]
+    },
+    {
+      "case": "shared",
+      "seed": 0,
+      "errors": [
+        [
+          7.934666110792542e-11,
+          1.0704663822025395e-09
+        ]
+      ]
+    },
+    {
+      "case": "sub",
+      "seed": 0,
+      "errors": [
+        [
+          4.116372589232275e-11,
+          2.7928903634233393e-10
+        ],
+        [
+          7.93799879322577e-11,
+          5.792812896032729e-10
+        ]
+      ]
+    },
+    {
+      "case": "rsub",
+      "seed": 0,
+      "errors": [
+        [
+          8.478531215867742e-11,
+          3.26322746602159e-10
+        ]
+      ]
+    },
+    {
+      "case": "neg",
+      "seed": 0,
+      "errors": [
+        [
+          1.0855723023531104e-10,
+          3.9651082417435646e-10
+        ]
+      ]
+    },
+    {
+      "case": "div",
+      "seed": 0,
+      "errors": [
+        [
+          4.142242653774516e-11,
+          2.396634002366227e-10
+        ],
+        [
+          4.1475989328631174e-11,
+          2.878399740779969e-10
+        ]
+      ]
+    },
+    {
+      "case": "rdiv",
+      "seed": 0,
+      "errors": [
+        [
+          4.1485781607750435e-11,
+          6.913349892556653e-10
+        ]
+      ]
+    },
+    {
+      "case": "pow",
+      "seed": 0,
+      "errors": [
+        [
+          4.913275980151208e-11,
+          2.411413291270037e-10
+        ],
+        [
+          1.4839613666385568e-10,
+          1.6463952423606543e-10
+        ]
+      ]
+    },
+    {
+      "case": "pow_int",
+      "seed": 0,
+      "errors": [
+        [
+          5.611365469527678e-11,
+          8.244693816550352e-10
+        ]
+      ]
+    },
+    {
+      "case": "rpow",
+      "seed": 0,
+      "errors": [
+        [
+          2.2459414285245297e-10,
+          8.960203690122626e-10
+        ]
+      ]
+    },
+    {
+      "case": "exp",
+      "seed": 0,
+      "errors": [
+        [
+          7.075553626799316e-11,
+          5.480611520169987e-10
+        ]
+      ]
+    },
+    {
+      "case": "log",
+      "seed": 0,
+      "errors": [
+        [
+          2.1079677880806574e-11,
+          8.85080897461421e-11
+        ]
+      ]
+    },
+    {
+      "case": "sqrt",
+      "seed": 0,
+      "errors": [
+        [
+          7.615142086418823e-11,
+          1.6389245516279516e-10
+        ]
+      ]
+    },
+    {
+      "case": "abs",
+      "seed": 0,
+      "errors": [
+        [
+          1.0855723023531104e-10,
+          3.9651082417435646e-10
+        ]
+      ]
+    },
+    {
+      "case": "mean",
+      "seed": 0,
+      "errors": [
+        [
+          2.496848774166935e-10,
+          1.284019834901784e-10
+        ]
+      ]
+    },
+    {
+      "case": "mean_axes",
+      "seed": 0,
+      "errors": [
+        [
+          6.64613738032624e-11,
+          2.055586256766162e-11
+        ]
+      ]
+    },
+    {
+      "case": "max",
+      "seed": 0,
+      "errors": [
+        [
+          2.72734266119565e-12,
+          2.2453150450019166e-12
+        ]
+      ]
+    },
+    {
+      "case": "max_axes",
+      "seed": 0,
+      "errors": [
+        [
+          1.216917707572052e-11,
+          3.401195991514783e-11
+        ]
+      ]
+    },
+    {
+      "case": "max_axis",
+      "seed": 0,
+      "errors": [
+        [
+          1.909067644566247e-11,
+          2.0757062735299314e-11
+        ]
+      ]
+    },
+    {
+      "case": "var",
+      "seed": 0,
+      "errors": [
+        [
+          2.5014321735113823e-11,
+          1.2106093905117632e-11
+        ]
+      ]
+    },
+    {
+      "case": "var_axes",
+      "seed": 0,
+      "errors": [
+        [
+          1.711005787577559e-10,
+          1.3242240637367786e-10
+        ]
+      ]
+    },
+    {
+      "case": "reshape",
+      "seed": 0,
+      "errors": [
+        [
+          1.6152599246470598e-10,
+          8.398119977215401e-10
+        ]
+      ]
+    },
+    {
+      "case": "transpose",
+      "seed": 0,
+      "errors": [
+        [
+          5.382454443731737e-11,
+          2.355893258254582e-10
+        ]
+      ]
+    },
+    {
+      "case": "T",
+      "seed": 0,
+      "errors": [
+        [
+          1.5052309469348605e-10,
+          6.144494912874165e-10
+        ]
+      ]
+    },
+    {
+      "case": "flatten",
+      "seed": 0,
+      "errors": [
+        [
+          1.6152599246470598e-10,
+          8.398119977215401e-10
+        ]
+      ]
+    },
+    {
+      "case": "getitem",
+      "seed": 0,
+      "errors": [
+        [
+          2.8886637695505615e-11,
+          8.017031483120718e-11
+        ]
+      ]
+    },
+    {
+      "case": "slice",
+      "seed": 0,
+      "errors": [
+        [
+          5.26978040499151e-11,
+          1.7385204387210251e-10
+        ]
+      ]
+    },
+    {
+      "case": "scalar_index",
+      "seed": 0,
+      "errors": [
+        [
+          6.172716536425886e-11,
+          5.0817572372352515e-11
+        ]
+      ]
+    },
+    {
+      "case": "concatenate",
+      "seed": 0,
+      "errors": [
+        [
+          5.42185976999608e-11,
+          9.491063490685292e-11
+        ],
+        [
+          5.291454985862426e-11,
+          1.7385204387210251e-10
+        ],
+        [
+          8.968899370158877e-11,
+          1.4280832072444127e-10
+        ]
+      ]
+    },
+    {
+      "case": "large_directional",
+      "seed": 0,
+      "errors": [
+        [
+          1.0685852360791641e-09,
+          3.551430927117849e-09
+        ]
+      ]
+    },
+    {
+      "case": "matmul",
+      "seed": 0,
+      "errors": [
+        [
+          8.135298575663038e-11,
+          2.0978785375547204e-10
+        ],
+        [
+          6.990090234193227e-11,
+          1.9281509722191004e-10
+        ]
+      ]
+    },
+    {
+      "case": "matmul_transposed",
+      "seed": 0,
+      "errors": [
+        [
+          6.070120051277988e-11,
+          9.876555129295639e-11
+        ],
+        [
+          5.4792085778659627e-11,
+          2.4598789671870236e-10
+        ]
+      ]
+    },
+    {
+      "case": "matmul_shared",
+      "seed": 0,
+      "errors": [
+        [
+          9.394070659247359e-11,
+          1.1190621762580122e-09
+        ],
+        [
+          9.497688125620343e-11,
+          9.380991539131855e-10
+        ]
+      ]
+    },
+    {
+      "case": "matmul_batched",
+      "seed": 0,
+      "errors": [
+        [
+          8.786424411980158e-11,
+          9.16335136241786e-10
+        ],
+        [
+          1.3483703010871785e-10,
+          1.4554081828599408e-09
+        ]
+      ]
+    },
+    {
+      "case": "matmul_broadcast",
+      "seed": 0,
+      "errors": [
+        [
+          1.2152358315970654e-10,
+          1.2175007668702165e-09
+        ],
+        [
+          8.740577388496711e-11,
+          9.234408793190596e-10
+        ]
+      ]
+    },
+    {
+      "case": "matmul_left",
+      "seed": 0,
+      "errors": [
+        [
+          2.006876801504626e-10,
+          2.92619972697139e-09
+        ],
+        [
+          3.0542270069831445e-10,
+          2.4609402293762628e-09
+        ]
+      ]
+    },
+    {
+      "case": "relu",
+      "seed": 0,
+      "errors": [
+        [
+          5.5304493953153985e-11,
+          1.4280832072444127e-10
+        ]
+      ]
+    },
+    {
+      "case": "sigmoid",
+      "seed": 0,
+      "errors": [
+        [
+          1.625745059767109e-10,
+          1.0740278111320833e-10
+        ]
+      ]
+    },
+    {
+      "case": "tanh",
+      "seed": 0,
+      "errors": [
+        [
+          2.2767260854211037e-11,
+          4.367839423480291e-11
+        ]
+      ]
+    },
+    {
+      "case": "softmax",
+      "seed": 0,
+      "errors": [
+        [
+          1.3308603784181433e-10,
+          8.120408512279909e-11
+        ]
+      ]
+    },
+    {
+      "case": "softmax_axis",
+      "seed": 0,
+      "errors": [
+        [
+          3.5990863387192693e-10,
+          3.614483157221571e-10
+        ]
+      ]
+    },
+    {
+      "case": "log_softmax",
+      "seed": 0,
+      "errors": [
+        [
+          3.118296370469734e-10,
+          9.93911730695629e-10
+        ]
+      ]
+    },
+    {
+      "case": "log_softmax_axis",
+      "seed": 0,
+      "errors": [
+        [
+          1.795276771184297e-10,
+          6.615689662758939e-10
+        ]
+      ]
+    },
+    {
+      "case": "composite",
+      "seed": 0,
+      "errors": [
+        [
+          1.0378246837618881e-10,
+          1.2866467873767773e-12
+        ],
+        [
+          6.860736209962347e-11,
+          5.804263319975078e-13
+        ],
+        [
+          5.328527132765923e-11,
+          8.881385210601778e-13
+        ]
+      ]
+    },
+    {
+      "case": "rmatmul",
+      "seed": 0,
+      "errors": [
+        [
+          3.016353925760165e-11,
+          1.0427814167712768e-10
+        ]
+      ]
+    },
+    {
+      "case": "scaled_offset",
+      "seed": 0,
+      "errors": [
+        [
+          1.1437928877081501e-10,
+          3.9651082417435646e-10
+        ]
+      ]
+    },
+    {
+      "case": "diamond",
+      "seed": 0,
+      "errors": [
+        [
+          3.5137278750983513e-11,
+          1.5221139904042502e-09
+        ]
+      ]
+    },
+    {
+      "case": "matrix_chain",
+      "seed": 0,
+      "errors": [
+        [
+          8.637312909502242e-11,
+          1.3549978916671535e-09
+        ],
+        [
+          1.0147405390857598e-10,
+          1.6818288983699858e-09
+        ],
+        [
+          6.161796661549905e-11,
+          8.686691366222021e-10
+        ]
+      ]
+    },
+    {
+      "case": "add",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "add_leading",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "add_scalar",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "radd",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "mul",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        8.881784197001252e-16,
+        0.0
+      ]
+    },
+    {
+      "case": "rmul",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sum",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        8.881784197001252e-16,
+        0.0
+      ]
+    },
+    {
+      "case": "sum_axes",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "shared",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sub",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "rsub",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "neg",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "div",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "case": "rdiv",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        2.220446049250313e-16,
+        1.7763568394002505e-15
+      ]
+    },
+    {
+      "case": "pow",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        4.440892098500626e-16,
+        2.7755575615628914e-17
+      ]
+    },
+    {
+      "case": "pow_int",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        4.440892098500626e-16,
+        1.1102230246251565e-16
+      ]
+    },
+    {
+      "case": "rpow",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "case": "exp",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "log",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sqrt",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        2.220446049250313e-16,
+        1.1102230246251565e-16
+      ]
+    },
+    {
+      "case": "abs",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "mean",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        2.220446049250313e-16,
+        0.0
+      ]
+    },
+    {
+      "case": "mean_axes",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "max",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "max_axes",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "max_axis",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "var",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        1.1102230246251565e-16
+      ]
+    },
+    {
+      "case": "var_axes",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        1.1102230246251565e-16,
+        0.0
+      ]
+    },
+    {
+      "case": "reshape",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "transpose",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "T",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "flatten",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "getitem",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "slice",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "scalar_index",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "concatenate",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "large_directional",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "matmul",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        4.440892098500626e-16,
+        5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "case": "matmul_transposed",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        1.1102230246251565e-16,
+        5.551115123125783e-17,
+        0.0
+      ]
+    },
+    {
+      "case": "matmul_shared",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        4.440892098500626e-16,
+        4.440892098500626e-16
+      ]
+    },
+    {
+      "case": "matmul_batched",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        8.881784197001252e-16,
+        4.440892098500626e-16,
+        3.3306690738754696e-16
+      ]
+    },
+    {
+      "case": "matmul_broadcast",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        4.440892098500626e-16,
+        4.440892098500626e-16,
+        8.881784197001252e-16
+      ]
+    },
+    {
+      "case": "matmul_left",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        4.440892098500626e-16,
+        4.718447854656915e-16,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "case": "relu",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sigmoid",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        1.1102230246251565e-16,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "case": "tanh",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        1.1102230246251565e-16,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "case": "softmax",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "case": "softmax_axis",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "log_softmax",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "case": "log_softmax_axis",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        2.220446049250313e-16,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "case": "composite",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        4.336808689942018e-19
+      ]
+    },
+    {
+      "case": "rmatmul",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "scaled_offset",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "diamond",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "matrix_chain",
+      "seed": 0,
+      "dtype": "float64",
+      "max_abs": [
+        8.881784197001252e-16,
+        8.881784197001252e-16,
+        8.881784197001252e-16,
+        8.881784197001252e-16
+      ]
+    },
+    {
+      "case": "add",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "add_leading",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "add_scalar",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "radd",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "mul",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        9.5367431640625e-07,
+        0.0
+      ]
+    },
+    {
+      "case": "rmul",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sum",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        4.76837158203125e-07,
+        0.0
+      ]
+    },
+    {
+      "case": "sum_axes",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "shared",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sub",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "rsub",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "neg",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "div",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "rdiv",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        1.1920928955078125e-07,
+        9.5367431640625e-07
+      ]
+    },
+    {
+      "case": "pow",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        2.9802322387695312e-08
+      ]
+    },
+    {
+      "case": "pow_int",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        7.450580596923828e-09,
+        4.76837158203125e-07
+      ]
+    },
+    {
+      "case": "rpow",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        1.1920928955078125e-07
+      ]
+    },
+    {
+      "case": "exp",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.384185791015625e-07,
+        4.76837158203125e-07
+      ]
+    },
+    {
+      "case": "log",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        5.960464477539063e-08,
+        0.0
+      ]
+    },
+    {
+      "case": "sqrt",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "abs",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "mean",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        5.960464477539063e-08,
+        0.0
+      ]
+    },
+    {
+      "case": "mean_axes",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "max",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "max_axes",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "max_axis",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "var",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        2.9802322387695312e-08
+      ]
+    },
+    {
+      "case": "var_axes",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        5.960464477539063e-08,
+        0.0
+      ]
+    },
+    {
+      "case": "reshape",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "transpose",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "T",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "flatten",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "getitem",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "slice",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "scalar_index",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "concatenate",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "large_directional",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "matmul",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.384185791015625e-07,
+        1.4901161193847656e-08,
+        0.0
+      ]
+    },
+    {
+      "case": "matmul_transposed",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        1.1920928955078125e-07,
+        1.4901161193847656e-08,
+        1.1920928955078125e-07
+      ]
+    },
+    {
+      "case": "matmul_shared",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.384185791015625e-07,
+        4.76837158203125e-07,
+        4.76837158203125e-07
+      ]
+    },
+    {
+      "case": "matmul_batched",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        4.76837158203125e-07,
+        4.76837158203125e-07,
+        4.76837158203125e-07
+      ]
+    },
+    {
+      "case": "matmul_broadcast",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.384185791015625e-07,
+        2.682209014892578e-07,
+        4.76837158203125e-07
+      ]
+    },
+    {
+      "case": "matmul_left",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.384185791015625e-07,
+        4.76837158203125e-07,
+        5.960464477539063e-08
+      ]
+    },
+    {
+      "case": "relu",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "sigmoid",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        1.4901161193847656e-08,
+        2.9802322387695312e-08
+      ]
+    },
+    {
+      "case": "tanh",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        5.960464477539063e-08,
+        1.043081283569336e-07
+      ]
+    },
+    {
+      "case": "softmax",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.9802322387695312e-08,
+        2.9802322387695312e-08
+      ]
+    },
+    {
+      "case": "softmax_axis",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        5.960464477539063e-08,
+        8.940696716308594e-08
+      ]
+    },
+    {
+      "case": "log_softmax",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.9802322387695312e-08,
+        1.1920928955078125e-07
+      ]
+    },
+    {
+      "case": "log_softmax_axis",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        5.960464477539063e-08,
+        5.960464477539063e-08
+      ]
+    },
+    {
+      "case": "composite",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        3.725290298461914e-09,
+        0.0,
+        0.0,
+        2.3283064365386963e-10
+      ]
+    },
+    {
+      "case": "rmatmul",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "scaled_offset",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "diamond",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "case": "matrix_chain",
+      "seed": 0,
+      "dtype": "float32",
+      "max_abs": [
+        2.384185791015625e-07,
+        2.384185791015625e-07,
+        2.384185791015625e-07,
+        4.76837158203125e-07
+      ]
+    }
+  ]
+}

@@ -17,6 +17,9 @@ dist/
 # Downloaded datasets
 /data/
 
+# Keep local console captures separate from structured run records.
+/results/**/stdout.log
+
 # Local environment variables
 .env
 
@@ -29,3 +32,21 @@ Thumbs.db
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
+
+# Generated state remains local. The CSV and summary are the review artifacts.
+/results/overfit*/seed*/*.npz
+
+# Large training state and exclusive test guards stay on the training host.
+/results/mlp_mnist/*/*.npz
+/results/ablations/*/*.npz
+/results/mlp_mnist/*/test.started
+
+# Fresh reproductions and separate inference assets
+/runs/
+/assets/
+
+# Model exports and local environment overrides
+*.npz
+*.pt
+*.pth
+.env.*

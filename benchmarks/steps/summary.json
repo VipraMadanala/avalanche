@@ -1,0 +1,41 @@
+{
+  "trials": [
+    {
+      "seed": 0,
+      "order": [
+        "avalanche",
+        "torch"
+      ],
+      "ratio": 5.686371875995157,
+      "median_ms": {
+        "avalanche": 9.590350033249706,
+        "torch": 1.6865499201230705
+      }
+    },
+    {
+      "seed": 1,
+      "order": [
+        "torch",
+        "avalanche"
+      ],
+      "ratio": 5.480438781053791,
+      "median_ms": {
+        "torch": 1.7317500314675272,
+        "avalanche": 9.490750031545758
+      }
+    },
+    {
+      "seed": 2,
+      "order": [
+        "avalanche",
+        "torch"
+      ],
+      "ratio": 5.2066069693978285,
+      "median_ms": {
+        "avalanche": 9.172999998554587,
+        "torch": 1.7617999692447484
+      }
+    }
+  ],
+  "median_paired_ratio": 5.480438781053791
+}

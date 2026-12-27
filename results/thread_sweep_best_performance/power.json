@@ -1,0 +1,26 @@
+{
+  "before": {
+    "timestamp": "2026-12-19T22:53:34.183048+05:30",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ac_status": 1,
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ]
+  },
+  "after": {
+    "timestamp": "2026-12-19T22:53:59.367103+05:30",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ac_status": 1,
+    "overlay": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "background_load": "unverified",
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "sleep": [
+      "    Current AC Power Setting Index: 0x00000000",
+      "    Current DC Power Setting Index: 0x00000000"
+    ]
+  }
+}

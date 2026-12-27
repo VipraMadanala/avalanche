@@ -1,0 +1,29 @@
+{
+  "source_revision": "4c7998b841cded7ce86bc672cb81fd2408c0d3da",
+  "seed": 0,
+  "epoch": 20,
+  "architecture": [
+    784,
+    512,
+    256,
+    10
+  ],
+  "input_shape": [
+    20,
+    28,
+    28
+  ],
+  "sample_selection": "First 20 rows of validation split in saved order",
+  "split_seed": 12345,
+  "split_sha256": "c4e983310b840f84859f8f067110273ad1771995078a51a902b96ea179617833",
+  "source_cache_sha256": "2341ac31f72cdb2ed5001cff9b29c74bc397449a181c8f681defcf89aeb0b751",
+  "mean": [
+    0.13076552548292045
+  ],
+  "std": [
+    0.3082251971954565
+  ],
+  "preprocessing": "Convert uint8 pixels to float32, divide by 255, subtract the training mean, divide by the training population standard deviation. Flatten inside the model. Disable dropout.",
+  "weights_sha256": "0c75c7150393c1620fffcdafd162ff8b376a6ced539966c0dd6c98f3c53a0745",
+  "validation_sha256": "43e0ad70b5fed6e9f71a7944d1b486ac51bf7f17dc8698c695005c73cc0d4b27"
+}
