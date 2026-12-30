@@ -57,3 +57,5 @@ Sigmoid uses $\exp(-|x|)$. Softmax and log-softmax shift by the group maximum. F
 ## Matrix layout
 
 Use direct `a @ b` for matrix products. The sum of six pooled float32 medians was 2.494 ms direct versus 4.002 ms with contiguous copies at batch size 128 and 16 threads ([forward and backward measurements](../results/layout/summary.json)). This comparison applies to the measured layer shapes and BLAS implementation.
+
+The [reproduction guide](REPRODUCE.md) describes how measured records remain separate from library imports.

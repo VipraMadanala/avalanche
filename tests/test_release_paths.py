@@ -114,3 +114,56 @@ def test_render_synthetic_results(tmp_path, monkeypatch):
         assert (folder/"errors.png").is_file() and (folder/"confusion.png").is_file()
         assert json.loads((folder/"errors.json").read_text())["display_ids"] == list(range(24))
     assert not Path("results").exists()
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "traversal", "schema", "byte", "digest"])
+def test_group_corruption(fault):
+    import hashlib
+    from experiments import records
+
+    path, expected = next(iter(records._inventory().items()))
+    blob = (records.ROOT/path).read_bytes()
+    doc = json.loads(blob)
+    entries = doc["files"]
+    key = next(iter(entries))
+    if fault == "missing":
+        del entries[key]
+    elif fault == "duplicate":
+        with pytest.raises(ValueError, match="Duplicate"):
+            list(records.unpack(b'{"a":1,"a":2}', expected, ""))
+        return
+    elif fault == "traversal":
+        entries["../outside"] = entries.pop(key)
+    elif fault == "schema":
+        doc["version"] = 2
+    else:
+        entries[key]["text"] += "x"
+    changed = json.dumps(doc).encode()
+    # Also exercise inner checks independently of the outer digest.
+    digest = records.DIGESTS[path] if fault == "digest" else hashlib.sha256(changed).hexdigest()
+    with pytest.raises(ValueError):
+        list(records.unpack(changed, expected, digest))
+
+
+def test_plot_export(tmp_path):
+    from experiments import records
+
+    path = records.export(tmp_path/"plots", plots=True)
+    assert len(list(path.rglob("log.csv"))) == 18
+    assert len(list(path.rglob("final.json"))) == 18
+    assert not list(path.rglob("meta.json"))
+    for name in records.ABLATIONS:
+        rows = (path/"ablations"/name/"log.csv").read_text().splitlines()
+        assert len(rows) == 11
+    with pytest.raises(FileExistsError):
+        records.export(path, plots=True)
+
+
+def test_reject_stray_test_files(tmp_path):
+    from experiments import records
+
+    folder = tmp_path/"results/ablations/zeros"
+    folder.mkdir(parents=True)
+    (folder/"test.started").touch()
+    with pytest.raises(ValueError, match="Unexpected test"):
+        records.export(tmp_path/"view", root=tmp_path)

@@ -24,7 +24,7 @@ The [training record](../results/mlp_mnist/seed0/meta.json) fixes 55,000 trainin
 
 **Eleven validation-only runs.** The [ten-epoch comparisons](../results/ablations/summary.md) used seed 0 and a shared 98.38% baseline. Nesterov reached 98.44%, AdamW 98.40% and SGD 97.66% at their specified rates. Dropout 0 and 0.5 reached 98.44% and 97.70%. Adam at 0.0001 and 0.01 reached 96.80% and 97.50%. These are single-seed recipe comparisons.
 
-Xavier hidden weights reached 98.62% and a normal initialization with SD 0.01 reached 98.54%. [Zero hidden weights](../results/ablations/zeros/initial.json) produced zero features and zero ReLU slopes. Only the output bias learned, giving a constant prediction of 1 and 11.96% validation accuracy.
+Xavier hidden weights reached 98.62% and a normal initialization with SD 0.01 reached 98.54%. [Zero hidden weights](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/results/ablations/zeros/initial.json) produced zero features and zero ReLU slopes. Only the output bias learned, giving a constant prediction of 1 and 11.96% validation accuracy.
 
 ## 3. Agreement with PyTorch
 
@@ -43,18 +43,18 @@ The [PyTorch reference](../experiments/compare_pytorch.py) trained on the origin
 
 | Seed | Avalanche at epoch 20 | PyTorch at epoch 20 | Avalanche minus PyTorch (percentage points) |
 |---|---:|---:|---:|
-| [0](../benchmarks/validation/seed0.csv) | 98.62% | 98.70% | −0.08 |
-| [1](../benchmarks/validation/seed1.csv) | 98.64% | 98.72% | −0.08 |
-| [2](../benchmarks/validation/seed2.csv) | 98.70% | 98.82% | −0.12 |
-| [Mean](../benchmarks/validation/summary.json) | 98.6533% | 98.7467% | −0.0933 |
+| [0](../results/benchmarks/validation/seed0.csv) | 98.62% | 98.70% | −0.08 |
+| [1](../results/benchmarks/validation/seed1.csv) | 98.64% | 98.72% | −0.08 |
+| [2](../results/benchmarks/validation/seed2.csv) | 98.70% | 98.82% | −0.12 |
+| [Mean](../results/benchmarks/validation/summary.json) | 98.6533% | 98.7467% | −0.0933 |
 
-![CPU reference training and validation curves](../benchmarks/validation/curves.png)
+![CPU reference training and validation curves](../results/benchmarks/validation/curves.png)
 
 The three gaps correspond to four, four and six validation images. The archived runs used 16 numerical threads and the reference used four. This single split and small seed count limit generalization. Different numerical kernels can accumulate rounding differences over thousands of updates.
 
 ### CPU step times
 
-The [paired trials](../benchmarks/steps/summary.json) used four verified numerical threads per framework. Each fresh process used the same synthetic float32 batch of 128 within a pair. Timing includes clearing gradients, forward and backward computation, generating both dropout masks and updating parameters. It excludes setup, input preparation, metrics and logging.
+The [paired trials](../results/benchmarks/steps/summary.json) used four verified numerical threads per framework. Each fresh process used the same synthetic float32 batch of 128 within a pair. Timing includes clearing gradients, forward and backward computation, generating both dropout masks and updating parameters. It excludes setup, input preparation, metrics and logging.
 
 | Trial | First process | Avalanche median (ms) | PyTorch median (ms) | Time ratio |
 |---|---|---:|---:|---:|
@@ -68,10 +68,16 @@ The [original Windows training times](REPRODUCE.md) in section 2 use the median 
 
 ## 4. Verification highlights
 
-[725 tests at the earlier verification revision](../results/delivery/verification.json) passed with zero skips. Float64 central differences, 343 PyTorch gradient cases and independent NumPy optimizer trajectories check different failure modes. A validation-only repeat reproduced all six seed-0 parameter arrays byte for byte. [Verification details](VERIFICATION.md)
+[725 tests at the earlier verification revision](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/results/delivery/verification.json) passed with zero skips. Float64 central differences, 343 PyTorch gradient cases and independent NumPy optimizer trajectories check different failure modes. A validation-only repeat reproduced all six seed-0 parameter arrays byte for byte. [Verification details](VERIFICATION.md)
 
 ## 5. Problems found and lessons
 
 A broadcast bias needs contributions summed over every replicated axis. Shared variables need contributions from every edge. Mutable aliases can corrupt saved values, so the engine protects public storage and detects stale versions. Updating a public snapshot would leave the next forward pass unchanged. Optimizers use checked leaf assignment and tests evaluate the updated model.
 
 Finite differences lose small perturbations beside large offsets. Well-scaled checks and independent references complement each other. For [extreme logits](../results/mlp_mnist/stability.json), naive cross-entropy returned infinity. Shifting before exponentiation and subtracting the target logit directly gave a finite loss of 2000 and gradient `[1, 0, -1]`.
+
+## Curve index
+
+[Three main runs](../results/mlp_mnist/curves.png) · [Validation repeat](../results/mlp_mnist/repeat0/curves.png) · [Eleven individual comparisons](../results/ablations/summary.md) · [Three memorization runs](../results/overfit/curves.png) · [Three reference runs](../results/benchmarks/validation/curves.png).
+
+For each seed, inspect the confusion matrix and examples in [seed 0](../results/mlp_mnist/seed0), [seed 1](../results/mlp_mnist/seed1) and [seed 2](../results/mlp_mnist/seed2).

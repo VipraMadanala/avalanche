@@ -3,7 +3,6 @@ import csv
 from dataclasses import asdict
 import json
 import math
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -13,17 +12,14 @@ from experiments.error_analysis import confusions, read_decisions
 from experiments.train_mlp_mnist import Plan
 
 
-ROOT = Path(__file__).resolve().parents[1]/"results"
-MAIN = ROOT/"mlp_mnist"
-ABLATIONS = ROOT/"ablations"
-
-
 def read_json(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
 @pytest.mark.parametrize("name", ["seed0", "seed1", "seed2", "repeat0", *PLANS])
-def test_recorded_run(name):
+def test_recorded_run(name, evidence_root):
+    ABLATIONS = evidence_root/"results/ablations"
+    MAIN = evidence_root/"results/mlp_mnist"
     main = name.startswith("seed")
     if name in PLANS:
         folder, plan = ABLATIONS/name, PLANS[name]
@@ -72,7 +68,8 @@ def test_recorded_run(name):
         assert final["val_acc"] == rows[-1]["val_acc"] and final["val_loss"] == rows[-1]["val_loss"]
 
 
-def test_cross_seed_consistency():
+def test_cross_seed_consistency(evidence_root):
+    MAIN = evidence_root/"results/mlp_mnist"
     labels = [read_decisions(MAIN/f"seed{i}")[0] for i in range(3)]
     assert all(np.array_equal(labels[0], other) for other in labels[1:])
     with (MAIN/"seed0"/"log.csv").open(encoding="utf8") as f:
@@ -80,7 +77,9 @@ def test_cross_seed_consistency():
     assert abs(original - read_json(MAIN/"repeat0"/"final.json")["val_acc"]) <= .0015
 
 
-def test_reported_statistics():
+def test_reported_statistics(evidence_root):
+    ABLATIONS = evidence_root/"results/ablations"
+    MAIN = evidence_root/"results/mlp_mnist"
     summary = read_json(MAIN/"summary.json")
     scores = [read_json(MAIN/f"seed{i}"/"final.json")["test_acc"] for i in range(3)]
     assert math.isclose(summary["accuracy_mean"], sum(scores)/3, abs_tol=1e-15)

@@ -1,34 +1,54 @@
 # Avalanche
 
-Train dense neural networks on CPU with **NumPy as the only runtime dependency**. Avalanche builds a graph as you compute, then follows it backwards to calculate gradients. Its handwritten digit classifier averaged **98.5967% test accuracy** on MNIST across three seeds.
+Avalanche is a CPU neural network library built from scratch with **NumPy as its only runtime dependency**. It records the operations you run, computes gradients and updates model weights with SGD, Adam or AdamW. A dense classifier built with Avalanche averaged **98.5967% test accuracy** on MNIST across three seeds.
 
-- `Tensor` supports broadcasting, batched matrix multiplication, reductions and indexed operations.
-- Combine linear layers, activations and dropout in a `Sequential` model.
-- Train with stable cross-entropy, SGD, Adam or AdamW. Use step or cosine learning rates.
+## Install
 
-[Design](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Results and comparison](docs/WRITEUP.md) · [Reproduce the runs](docs/REPRODUCE.md)
+Use Python 3.11 or newer. In a Python environment of your choice, run
 
-## Install from source
-
-Use Python 3.11 or newer. Open a terminal in the source directory. The commands below create a fresh environment and install the package.
-
-**Windows PowerShell**
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```sh
+git clone https://github.com/VipraMadanala/avalanche.git
+cd avalanche
 python -m pip install .
 ```
 
-**Linux**
+## Train a classifier in one step
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
+These two examples have two features each and belong to different classes. Starting a single linear layer at zero makes the first prediction a tie. Save the following as a Python file outside the package and run it with the same interpreter.
+
+```python
+import numpy as np
+from avalanche import Tensor, nn, no_grad, optim
+
+x = Tensor(np.array([[0., 1.], [1., 0.]], dtype=np.float32))
+y = np.array([0, 1], dtype=np.int64)
+model = nn.Sequential(nn.Linear(2, 2, init="zeros"))
+opt = optim.SGD(model.parameters(), lr=0.1)
+criterion = nn.CrossEntropyLoss()
+
+model.train()
+opt.zero_grad()
+loss = criterion(model(x), y)
+loss.backward()
+opt.step()
+
+with no_grad():
+    scores = model.eval()(x)
+    print(f"Loss {loss.item():.4f} -> {criterion(scores, y).item():.4f}")
+    print("Predictions", scores.numpy().argmax(1).tolist())
 ```
 
-## Train, save and reload a classifier
+Expected output
+
+```text
+Loss 0.6931 -> 0.6685
+Predictions [0, 1]
+```
+
+Each operation remembers the inputs it needs. `loss.backward()` follows those connections in reverse, adding gradient contributions when a value was used more than once. `opt.step()` updates the weights. Start each new batch with `opt.zero_grad()` because gradients accumulate.
+
+<details>
+<summary>Train a larger model, save its weights and reload it</summary>
 
 This example learns to distinguish points inside a circle from points outside it. The last 128 rows stay out of training. You can run it from any writable directory with the installed package. It writes `classifier.npz`.
 
@@ -76,7 +96,18 @@ print("First five predictions", reloaded[:5])
 
 Gradients accumulate. `zero_grad()` clears the previous batch. Feed raw class scores (logits) into cross-entropy, which computes log probabilities stably. `loss.backward()` calculates gradients and `step()` updates the parameters. `eval()` disables training behavior such as dropout. `no_grad()` saves memory by turning off graph recording.
 
-### Use your own data
+
+</details>
+
+## Start here
+
+- [Tensor](src/avalanche/tensor.py) and [Function](src/avalanche/function.py) record operations and walk the graph backwards.
+- [Matrix multiplication](src/avalanche/ops/linalg.py) shows how one operation computes both input gradients.
+- [Modules](src/avalanche/nn/module.py) own trainable parameters. [Functional operations](src/avalanche/nn/functional.py) implement dropout and stable cross-entropy.
+- [Adam](src/avalanche/optim/adam.py) turns gradients into updates. [MNIST training](experiments/train_mlp_mnist.py) connects the layers, data and optimizer.
+- [Operation tests](tests/test_autograd_ops.py) compare gradients with numerical estimates and PyTorch.
+
+## Use your own data
 
 Supply float32 features of shape `(N, D)` and an integer label vector of shape `(N,)`. Map the C classes to integers from 0 through C−1. Split the rows before fitting any preprocessing. Use only training rows to calculate means and scales, then apply those same values to other rows. Keep the class mapping and preprocessing with your model.
 
@@ -109,9 +140,13 @@ The [training script](experiments/train_mlp_mnist.py) uses a 784 → 512 → 256
 
 ### CPU comparison
 
-An independent PyTorch reference used the same initial parameters, batch order, dropout streams and logged learning rates. Mean **validation** accuracy was [98.6533% for Avalanche and 98.7467% for PyTorch](benchmarks/validation/summary.json). The reference used four threads. The archived Avalanche runs used 16. There is no PyTorch test score.
+An independent PyTorch reference used the same initial parameters, batch order, dropout streams and logged learning rates. Mean **validation** accuracy was [98.6533% for Avalanche and 98.7467% for PyTorch](results/benchmarks/validation/summary.json). The reference used four threads. The archived Avalanche runs used 16. There is no PyTorch test score.
 
-A separate [four-thread synthetic benchmark](benchmarks/steps/summary.json) measured training steps on the same laptop. The median of three paired Avalanche/PyTorch time ratios was **5.48×**. This measures one workload from gradient clearing through the optimizer update. Real training also involves data loading, evaluation and checkpointing.
+A separate [four-thread synthetic benchmark](results/benchmarks/steps/summary.json) measured training steps on the same laptop. The median of three paired Avalanche/PyTorch time ratios was **5.48×**. This measures one workload from gradient clearing through the optimizer update. Real training also involves data loading, evaluation and checkpointing.
+
+## Technical guides
+
+[Design](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Write-up and curves](docs/WRITEUP.md) · [Reproduction and original evidence](docs/REPRODUCE.md)
 
 ## Optional development setup
 
@@ -126,7 +161,7 @@ python -m pytest -q --strict-markers -rs -m torch_ref
 python -m experiments.demo
 ```
 
-The [gradient tests](docs/VERIFICATION.md) include 343 PyTorch reference cases. The offline demo prints a graph, checks a derivative and shows stable cross-entropy. It replays saved test decisions. Live validation requires local weights and the matching data cache.
+The [gradient tests](docs/VERIFICATION.md) include 343 PyTorch reference cases. The offline demo prints a graph, checks a derivative and shows stable cross-entropy. It replays saved test decisions. For live validation, supply a verified seed 0 bundle with `--assets PATH` or use local weights and the matching data cache.
 
 ## Practical limits
 

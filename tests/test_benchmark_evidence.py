@@ -2,14 +2,10 @@
 import csv
 import json
 import math
-from pathlib import Path
 from statistics import mean, median
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-BENCH = ROOT/"benchmarks"
-ARCHIVE = ROOT/"results/mlp_mnist"
 
 
 def read(path):
@@ -21,13 +17,15 @@ def rows(path):
         return list(csv.DictReader(file))
 
 
-def test_validation_evidence():
+def test_validation_evidence(evidence_root):
+    BENCH = evidence_root/"benchmarks"
+    MAIN = evidence_root/"results/mlp_mnist"
     folder = BENCH/"validation"
     report = read(folder/"summary.json")
     checks = read(folder/"initial.json")
     gaps = []
     for i in range(3):
-        old = ARCHIVE/f"seed{i}"
+        old = MAIN/f"seed{i}"
         config = read(old/"meta.json")["dataset"]
         assert report["meta"]["dataset"] == {k:config[k] for k in
                                               ("mean","std","sha256","split_sha256","seed")}
@@ -58,7 +56,8 @@ def test_validation_evidence():
     assert report["gap_pp"] == pytest.approx(mean(gaps))
 
 
-def test_step_evidence():
+def test_step_evidence(evidence_root):
+    BENCH = evidence_root/"benchmarks"
     folder = BENCH/"steps"
     report = read(folder/"summary.json")
     ratios = []

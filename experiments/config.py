@@ -1,6 +1,6 @@
 """Shared defaults for experiment processes."""
 
-# Confirmed on AC in results/thread_sweep_best_performance/summary.json.
+# Confirmed on AC in the Best performance sweep in results/records/threads.json.
 THREADS = 16
 SEEDS = (0, 1, 2)
 SPLIT_SEED = 12345

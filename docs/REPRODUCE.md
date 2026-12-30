@@ -14,7 +14,7 @@ Use the [development environment](../README.md) from the source root. Examples b
 | Workload | Seeds 0, 1, 2, float32, batches of 128 with a final 88, evaluation batches of 1,000 | Synthetic profile seed 0, float32, fixed batch of 128. Demo seed 0, one batch of 20 validation images |
 | Peak process memory | 550.33, 550.36, 550.25 MiB for seeds 0–2 including data verification | 63,070,208 bytes for the profile. Demo child peak unknown |
 
-The machine family, physical cores and OS edition were queried at packaging time. [Hardware record](../results/delivery/hardware.json) · [Training metadata](../results/mlp_mnist/seed0/meta.json) · [Run summary](../results/mlp_mnist/summary.json) · [Profile](../results/delivery/profile.json) · [Demo](../results/delivery/verification.json). Background load and thermal state are unknown. These are local Windows measurements. Hosted CI has separate [configuration](../.github/workflows/ci.yml).
+The machine family, physical cores and OS edition were queried at packaging time. [Hardware record](../results/delivery/hardware.json) · [Training metadata](../results/mlp_mnist/seed0/meta.json) · [Run summary](../results/mlp_mnist/summary.json) · [Profile](../results/delivery/profile.json) · [Demo](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/results/delivery/verification.json). Background load and thermal state are unknown. These are local Windows measurements. Hosted CI has separate [configuration](../.github/workflows/ci.yml).
 
 ## Offline inspection
 
@@ -35,16 +35,8 @@ To redraw curves offline from the archived measurements, use a new plot-only dir
 
 ```powershell
 $plots = "runs/figures"
-if (Test-Path -LiteralPath $plots) { throw "Choose an unused plot directory" }
-foreach ($group in "mlp_mnist","ablations","overfit") {
-    foreach ($folder in Get-ChildItem -Directory -LiteralPath "results/$group") {
-        $target = "$plots/$group/$($folder.Name)"
-        New-Item -ItemType Directory -Path $target | Out-Null
-        foreach ($file in "log.csv","final.json") {
-            Copy-Item -LiteralPath "$($folder.FullName)/$file" -Destination $target
-        }
-    }
-}
+python -m experiments.records --output-root $plots
+if ($LASTEXITCODE) { throw "Evidence export failed" }
 foreach ($kind in "mnist","ablations","overfit") {
     python -m experiments.plot_curves --kind $kind --output-root $plots
     if ($LASTEXITCODE) { throw "Plotting failed for $kind" }
@@ -63,25 +55,25 @@ python -m experiments.compare_steps --output runs/reference/steps
 
 The [validation reference](../experiments/compare_pytorch.py) verifies the seed-12345 split digest, cache hash and training-only normalization against the original metadata. The mean and population SD on the unit scale are 0.13076552548 and 0.30822519720. Its loader decodes training archive members only. It transposes the three freshly initialized weight matrices, copies biases, uses the original shuffler and generates both dropout masks from separate Avalanche NumPy streams with keep probability 0.8.
 
-Before training it compares all 128×10 logits with a fresh Avalanche forward pass for each seed. The archive stores only the first logit row, its label and batch statistics. The first row and the loss are checked against those saved values too. Float32 matrix products can differ near zero, so the logit check uses rtol 1e−5 and atol 2e−5. The scalar mean loss uses rtol and atol 1e−6. The largest observed full-batch discrepancy was [3.07e−6](../benchmarks/validation/initial.json). State is rebuilt after these checks.
+Before training it compares all 128×10 logits with a fresh Avalanche forward pass for each seed. The archive stores only the first logit row, its label and batch statistics. The first row and the loss are checked against those saved values too. Float32 matrix products can differ near zero, so the logit check uses rtol 1e−5 and atol 2e−5. The scalar mean loss uses rtol and atol 1e−6. The largest observed full-batch discrepancy was [3.07e−6](../results/benchmarks/validation/initial.json). State is rebuilt after these checks.
 
-The reference reads the exact rates from the original CSV files. Adam uses betas (0.9, 0.999), epsilon 1e−8 and zero decay. Each epoch uses 429 batches of 128 and one of 88. Metrics weight individual examples. Epoch timing includes validation in batches of 1,000 and excludes writing the CSV. Final shuffle and both dropout stream hashes matched the local Avalanche checkpoints for every seed. The [reference summary](../benchmarks/validation/summary.json) includes these digests, wall times, power readings and process peak memory.
+The reference reads the exact rates from the original CSV files. Adam uses betas (0.9, 0.999), epsilon 1e−8 and zero decay. Each epoch uses 429 batches of 128 and one of 88. Metrics weight individual examples. Epoch timing includes validation in batches of 1,000 and excludes writing the CSV. Final shuffle and both dropout stream hashes matched the local Avalanche checkpoints for every seed. The [reference summary](../results/benchmarks/validation/summary.json) includes these digests, wall times, power readings and process peak memory.
 
 The [step benchmark](../experiments/compare_steps.py) uses fresh processes with alternating order. Each trial reuses a seeded random batch, identical starting weights and the same Adam settings with a constant 0.001 rate. Both implementations generate NumPy dropout masks inside the timed step. The collector checks input, initialization and final random-state hashes, initial loss and valid sample counts. Missing or unequal runtime thread readings suppress the ratio. The OpenBLAS query uses the Windows NumPy wheel's exported symbol. Other builds may report unknown.
 
 | Trial | Raw times including runtime metadata |
 |---|---|
-| 0 | [Avalanche](../benchmarks/steps/avalanche0.json) · [PyTorch](../benchmarks/steps/torch0.json) |
-| 1 | [PyTorch](../benchmarks/steps/torch1.json) · [Avalanche](../benchmarks/steps/avalanche1.json) |
-| 2 | [Avalanche](../benchmarks/steps/avalanche2.json) · [PyTorch](../benchmarks/steps/torch2.json) |
+| 0 | [Avalanche](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/benchmarks/steps/avalanche0.json) · [PyTorch](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/benchmarks/steps/torch0.json) |
+| 1 | [PyTorch](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/benchmarks/steps/torch1.json) · [Avalanche](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/benchmarks/steps/avalanche1.json) |
+| 2 | [Avalanche](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/benchmarks/steps/avalanche2.json) · [PyTorch](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/benchmarks/steps/torch2.json) |
 
-Both comparisons ran locally on the same Lenovo laptop with CPU PyTorch 2.16.0+cpu, NumPy 2.4.6, Python 3.11.9 and four active numerical threads. The validation process took 66.93 seconds including model setup and checks, excluding plot generation. Its peak working set was 750,899,200 bytes. The readings showed AC, Best performance and no active charging. The [reference measurements](../benchmarks/validation/summary.json) and [trial records](../benchmarks/steps/summary.json) were collected on a locally modified tree based on `dc9bb3e`.
+Both comparisons ran locally on the same Lenovo laptop with CPU PyTorch 2.16.0+cpu, NumPy 2.4.6, Python 3.11.9 and four active numerical threads. The validation process took 66.93 seconds including model setup and checks, excluding plot generation. Its peak working set was 750,899,200 bytes. The readings showed AC, Best performance and no active charging. The [reference measurements](../results/benchmarks/validation/summary.json) and [trial records](../results/benchmarks/steps/summary.json) were collected on a locally modified tree based on `dc9bb3e`.
 
 ## Thread controls and optional historical timing
 
 Ordinary training, ablations and profiling leave native settings alone unless `AVALANCHE_THREADS` is supplied before startup. Unavailable readings are recorded as JSON null. Portable runs do not require a particular laptop, power mode, thread count or operating system.
 
-To request the original conditions, set `AVALANCHE_THREADS=16` and add `--strict-timing` to training, ablations or the synthetic profile. This requires AC, the Windows Best performance overlay and 16 verified OpenBLAS threads. The [original sweep](../results/thread_sweep/summary.json) and [repeat](../results/thread_sweep_best_performance/summary.json) selected 16 threads for their measured matrix dimensions. These experiments are separate from the four-thread comparison.
+To request the original conditions, set `AVALANCHE_THREADS=16` and add `--strict-timing` to training, ablations or the synthetic profile. This requires AC, the Windows Best performance overlay and 16 verified OpenBLAS threads. The [original sweep](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/results/thread_sweep/summary.json) and [repeat](https://github.com/VipraMadanala/avalanche/blob/b6594f1464ad69083d89ccd5845d6c99a588622a/results/thread_sweep_best_performance/summary.json) selected 16 threads for their measured matrix dimensions. These experiments are separate from the four-thread comparison.
 
 ```powershell
 $env:AVALANCHE_THREADS = "16"
@@ -140,3 +132,16 @@ python -m experiments.ablations baseline --output-root $run --resume
 ```
 
 A completed `final.json` makes resume a no-op. The normal start refuses an existing run. An absent run cannot resume. An exclusive `test.started` guard without a completed result requires manual investigation. Preserve that guard. The archive has no resume state. [Synthetic routing tests](../tests/test_release_paths.py) exercise this workflow without loading any official examples.
+
+## Original evidence
+
+The [original snapshot](https://github.com/VipraMadanala/avalanche/tree/b6594f1464ad69083d89ccd5845d6c99a588622a) contains all 178 original files under results and benchmarks. Individual historical links target that revision. The local suite uses the [training records](../results/records/training.json), [thread sweeps](../results/records/threads.json) and [paired trials](../results/benchmarks/steps/trials.json) without a download. Each entry preserves the exact UTF-8 text and its SHA-256. The reader checks the group digests, schema and allowed paths before restoring records.
+
+The optional preservation bundle is separate from this checkout. If supplied, compare SHA-256 before extraction into an empty directory. Reject duplicate, unsafe or unexpected paths and check each member against the manifest, whose file entries contain byte length and SHA-256.
+
+| File | SHA-256 |
+|---|---|
+| avalanche-evidence-b6594f1.zip | `6f705193d2b76b717007ebdfda251f2ce089a297a19018ec38342b70ffc7f31e` |
+| avalanche-evidence-b6594f1.manifest.json | `48db3b899c77afcf0346503de7711b38b95204e4732eb0cf61bdf120312ab86e` |
+
+The export command restores the logs and final records for plotting. The plotter produces fresh per-run subdirectories. The published comparison index collects individual charts under curves/ and links the original CSVs. Keep generated output separate. The full training verifier additionally needs local weights and checkpoints.

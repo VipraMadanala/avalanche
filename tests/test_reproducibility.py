@@ -71,12 +71,12 @@ def test_sweep_resume_preserves_original_metadata(tmp_path, monkeypatch):
     ("thread_sweep", "961cc777-2547-4f9d-8174-7d86181b8a7a"),
     ("thread_sweep_best_performance", "ded574b5-45a0-4f42-8737-46345c09c238"),
 ])
-def test_measured_medians_and_power(run, overlay):
+def test_measured_medians_and_power(run, overlay, evidence_root):
     from pathlib import Path
     from math import isfinite
     from experiments.config import THREADS
 
-    root = Path(__file__).resolve().parents[1] / "results" / run
+    root = evidence_root / "results" / run
 
     def load(path):
         return json.loads((root / path).read_text(encoding="utf-8"))
