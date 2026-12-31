@@ -1,3 +1,9 @@
+
+
+https://github.com/user-attachments/assets/f4267fc2-0c55-4d7e-8a68-a58d38defd5e
+
+
+
 # Avalanche
 
 Avalanche is a CPU neural network library built from scratch with **NumPy as its only runtime dependency**. It records the operations you run, computes gradients and updates model weights with SGD, Adam or AdamW. A dense classifier built with Avalanche averaged **98.5967% test accuracy** on MNIST across three seeds.
